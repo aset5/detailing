@@ -1,3 +1,4 @@
+const GARAGE_ADDRESS = '28 McGovern Blvd, Glenwillard, PA 15046';
 let appConfig = null;
 let configLoadPromise = null;
 let currentStep = 1;
@@ -7,7 +8,7 @@ const bookingState = {
   name: '',
   phone: '',
   email: '',
-  address: '',
+  address: GARAGE_ADDRESS,
   vehicleType: '',
   serviceId: '',
   addons: [],
@@ -337,18 +338,16 @@ function validateStep(step) {
     const name = document.getElementById('inputName').value.trim();
     const phone = document.getElementById('inputPhone').value.trim();
     const email = document.getElementById('inputEmail').value.trim();
-    const address = document.getElementById('inputAddress').value.trim();
 
     if (!name) return showError('Please enter your name');
     if (!email) return showError('Please enter your email');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError('Please enter a valid email address');
-    if (!address) return showError('Please enter your service address');
     if (!bookingState.vehicleType) return showError('Please select your vehicle type');
 
     bookingState.name = name;
     bookingState.phone = phone;
     bookingState.email = email;
-    bookingState.address = address;
+    bookingState.address = GARAGE_ADDRESS;
   }
 
   if (step === 2) {
@@ -597,7 +596,7 @@ function renderSummary() {
     <div class="summary-row"><span class="summary-label">Name</span><span>${bookingState.name}</span></div>
     <div class="summary-row"><span class="summary-label">Phone</span><span>${bookingState.phone || '—'}</span></div>
     <div class="summary-row"><span class="summary-label">Email</span><span>${bookingState.email || '—'}</span></div>
-    <div class="summary-row"><span class="summary-label">Address</span><span>${bookingState.address}</span></div>
+    <div class="summary-row"><span class="summary-label">Drop-off</span><span>${bookingState.address}</span></div>
     <div class="summary-row"><span class="summary-label">Vehicle</span><span>${vehicle ? vehicle.name : bookingState.vehicleType}</span></div>
     <div class="summary-row"><span class="summary-label">Service</span><span>${pkg ? pkg.name : ''}</span></div>
     <div class="summary-row"><span class="summary-label">Add-ons</span><span>${addonNames.length ? addonNames.join(', ') : 'None'}</span></div>
